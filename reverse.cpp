@@ -1,4 +1,4 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
 struct Node {
@@ -12,11 +12,23 @@ Node* reverse(Node* head) {
     Node* next = NULL;
 
     while (curr != NULL) {
+
         next = curr->next;
+
         curr->next = prev;
+
         prev = curr;
+
         curr = next;
     }
 
     return prev;
+}
+
+void display(Node* head) {
+    while (head != NULL) {
+        cout << head->data << " -> ";
+        head = head->next;
+    }
+    cout << "NULL";
 }
